@@ -1,2 +1,0 @@
-# SalaryTracker
-salary tracker
