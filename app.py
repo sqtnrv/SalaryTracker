@@ -1,5 +1,3 @@
-# SalaryTracker
-salary tracker
 """
 Salary Budget Tracker - Streamlit App
 =====================================
@@ -114,17 +112,14 @@ def create_donut_chart(
     all_amounts = list(df["amount"])
     all_labels = list(df["category"])
 
-    if savings != 0:
-        all_amounts.append(abs(savings))
-        all_labels.append("Savings" if savings > 0 else "Over budget")
+    if savings > 0:
+        all_amounts.append(savings)
+        all_labels.append("Savings")
 
     colors = px.colors.qualitative.Set3
     if savings > 0 and len(all_amounts) > 0:
         colors = list(colors)[: len(all_amounts)]
         colors[-1] = "#33cc66"  # Green for savings
-    elif savings < 0 and len(all_amounts) > 0:
-        colors = list(colors)[: len(all_amounts)]
-        colors[-1] = "#e63946"  # Red for over budget
     else:
         colors = colors[: len(all_amounts)]
 
@@ -146,7 +141,7 @@ def create_donut_chart(
 
     center_label = "Savings" if savings >= 0 else "Over budget"
     fig.add_annotation(
-        text=f"<b>{center_label}</b><br>{savings:,.0f}<br>{CURRENCY}",
+        text=f"<b>{center_label}</b><br>{abs(savings):,.0f}<br>{CURRENCY}",
         x=0.5,
         y=0.5,
         font=dict(size=16, color="black"),
