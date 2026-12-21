@@ -266,7 +266,7 @@ def main() -> None:
     st.markdown("---")
 
     # Summary table
-    st.subheader("📋 Expense Breakdown")
+    st.header("Expense Breakdown")
     df_display = df.copy()
     df_display["Amount (MAD)"] = df_display["amount"].apply(lambda x: f"{x:,.0f}")
     df_display["% of Expenses"] = df_display["percentage"].apply(lambda x: f"{x:.1f}%")
@@ -279,7 +279,8 @@ def main() -> None:
     )
 
     st.markdown("---")
-    st.subheader("📈 Visualizations")
+    st.header("Visualizations")
+    st.caption("The table above lists each expense category and amount. The balance is shown under Savings / Remaining.")
 
     if salary <= 0 and total_expenses <= 0:
         st.info("Enter your salary and expenses in the sidebar to see charts.")
